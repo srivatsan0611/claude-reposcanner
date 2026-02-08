@@ -30,13 +30,35 @@ That's it.
 
 ---
 
-## Usage
+## Quick Start (about 5 minutes)
 
-Pick a prompt from `/prompts` and run it in Claude Code.
+1. Copy the required files into the root of your project:
+	- `CLAUDE.md`
+	- `skills.sh`
+	- `prompts/`
+	Your project should resemble:
+	```
+	your-project/
+	├── src/
+	├── package.json
+	├── CLAUDE.md
+	├── skills.sh
+	└── prompts/
+	```
+2. Open Claude Code in that project directory. It will automatically read `CLAUDE.md` (role and rules) and `skills.sh` (structured reasoning). No additional setup is required.
+3. Run the first scan:
+	- Open `prompts/scan.md`
+	- Copy its contents into Claude Code
+	- Run it
+	Claude will map the repository, build a mental model, and surface architectural and code smells. This step only reports findings; it does not apply fixes.
+4. Review the results: expect a high-level understanding of the repo, specific problem areas, and references to files or folders. If anything is unclear, ask Claude to restate a finding in simpler terms.
+5. Continue the workflow (recommended order):
+	- `prompts/summary.md` → explain what the repo does
+	- `prompts/debt.md` → prioritize what matters most
+	- `prompts/refactor.md` → propose focused fixes
+	- `prompts/diff-review.md` → analyze a git diff or PR
 
-Example:
-- `prompts/scan.md`
-- `prompts/debt.md`
+---
 
 Claude will automatically:
 - Build a mental model of the repo
